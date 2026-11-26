@@ -2,6 +2,7 @@ using Domain.Models;
 using Infrastructure.Interfaces;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Domain.Filters;
 
 namespace Infrastructure.Repositories;
 
@@ -33,12 +34,40 @@ public class EmployeeRepository(AppDbContext appDbContext) : IEmployeeRepository
         return employee;
     }
 
-    public async Task<List<Employee>> GetEmployees()
+    public async Task<List<Employee>> GetEmployees(EmployeeFilter? filter)
     {
-        var employees = await _context.Employees
-        .Include(x => x.department)
-        .Include(x => x.position).ToListAsync();
-        return employees;
+        var employees = _context.Employees.AsNoTracking().AsQueryable();
+
+        if(!string.IsNullOrWhiteSpace(filter.FirstName))
+        {
+            employees = employees.Where(x => x.FirstName.ToLower().Contains(filter.FirstName.ToLower()));
+        }
+
+        if(!string.IsNullOrWhiteSpace(filter.LastName))
+        {
+            employees = employees.Where(x => x.LastName.ToLower().Contains(filter.LastName.ToLower()));
+        }
+
+        if (filter.Salary.HasValue)
+        {
+            employees = employees.Where(x => x.Salary == filter.Salary);
+        }
+
+        if(filter.PositionId.HasValue)
+        {
+            employees = employees.Where(x => x.PositionId == filter.PositionId);
+        }
+
+        if(filter.DepartmentId.HasValue)
+        {
+            employees = employees.Where(x => x.DepartmentId == filter.DepartmentId);
+        }
+
+        if(filter.IsActive.HasValue)
+        {
+            employees = employees.Where(x => x.IsActive == filter.IsActive);
+        }
+        return await employees.ToListAsync();
     }
 
     public async Task<bool> UpdateEmployee(Employee employee)

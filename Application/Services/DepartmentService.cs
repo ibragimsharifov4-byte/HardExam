@@ -4,6 +4,7 @@ using Application.DTOs;
 using Domain.Models;
 using Infrastructure.Interfaces;
 using System.Net;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -14,7 +15,7 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
 
     public async Task<ApiResponse<bool>> AddDepartment(CreateDepartmentDto departmentDto)
     {
-        if ((await _departmentRepository.GetDepartments()).Any(d => string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
+        if ((await _departmentRepository.GetDepartments(new DepartmentFilter())).Any(d => string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Department with this name already exists", false);
 
         var department = new Department
@@ -32,9 +33,6 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
 
     public async Task<ApiResponse<bool>> DeleteDepartment(int id)
     {
-        if ((await _employeeRepository.GetEmployees()).Any(e => e.DepartmentId == id && e.IsActive))
-            return new ApiResponse<bool>(HttpStatusCode.Conflict, "Department has active employees and cannot be deleted", false);
-
         var res = await _departmentRepository.DeleteDepartment(id);
         return res
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Department deleted successfully", true)
@@ -57,9 +55,9 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
         return new ApiResponse<GetDepartmentByIdDto>(HttpStatusCode.OK, "Department retrieved successfully", departmentDto);
     }
 
-    public async Task<ApiResponse<List<GetDepartmentDto>>> GetDepartments()
+    public async Task<ApiResponse<List<GetDepartmentDto>>> GetDepartments(DepartmentFilter filter)
     {
-        var res = await _departmentRepository.GetDepartments();
+        var res = await _departmentRepository.GetDepartments(filter);
         if (res == null)
             return new ApiResponse<List<GetDepartmentDto>>(HttpStatusCode.NotFound, "Departments not found", null!);
 
@@ -79,7 +77,7 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
 
     public async Task<ApiResponse<bool>> UpdateDepartment(int id, UpdateDepartmentDto departmentDto)
     {
-        if ((await _departmentRepository.GetDepartments()).Any(d => d.Id != id && string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
+        if ((await _departmentRepository.GetDepartments(new DepartmentFilter())).Any(d => d.Id != id && string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Department with this name already exists", false);
 
         var department = new Department

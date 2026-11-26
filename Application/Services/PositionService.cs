@@ -4,6 +4,7 @@ using Application.DTOs;
 using Domain.Models;
 using Infrastructure.Interfaces;
 using System.Net;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -16,7 +17,7 @@ public class PositionService(IPositionRepository positionRepository) : IPosition
         if (positionDto.MaxSalary < positionDto.MinSalary)
             return new ApiResponse<bool>(HttpStatusCode.BadRequest, "MaxSalary cannot be less than MinSalary", false);
 
-        if ((await _positionRepository.GetPositions()).Any(p => string.Equals(p.Title, positionDto.Title, StringComparison.OrdinalIgnoreCase)))
+        if ((await _positionRepository.GetPositions(new PositionFilter())).Any(p => string.Equals(p.Title, positionDto.Title, StringComparison.OrdinalIgnoreCase)))
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Position with this title already exists", false);
 
         var position = new Position
@@ -48,9 +49,9 @@ public class PositionService(IPositionRepository positionRepository) : IPosition
         return new ApiResponse<GetPositionByIdDto>(HttpStatusCode.OK, "Position retrieved successfully", positionDto);
     }
 
-    public async Task<ApiResponse<List<GetPositionDto>>> GetPositions()
+    public async Task<ApiResponse<List<GetPositionDto>>> GetPositions(PositionFilter filter)
     {
-        var res = await _positionRepository.GetPositions();
+        var res = await _positionRepository.GetPositions(filter);
         if (res == null)
             return new ApiResponse<List<GetPositionDto>>(HttpStatusCode.NotFound, "Positions not found", null!);
 

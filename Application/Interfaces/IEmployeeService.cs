@@ -1,11 +1,12 @@
 using Application.Responses;
 using Application.DTOs;
+using Domain.Filters;
 
 namespace Application.Interfaces;
 
 public interface IEmployeeService
 {
-    Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees();
+    Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter);
     Task<ApiResponse<GetEmployeeByIdDto>> GetEmployeeById(int id);
     Task<ApiResponse<bool>> AddEmployee(CreateEmployeeDto employeeDto);
     Task<ApiResponse<bool>> UpdateEmployee(int id, UpdateEmployeeDto employeeDto);

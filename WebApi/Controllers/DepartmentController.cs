@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Application.Interfaces;
 using Application.Responses;
 using Application.DTOs;
+using Domain.Filters;
 namespace WebApi.Controllers;
 
 [ApiController]
@@ -11,10 +12,10 @@ public class DepartmentController(IDepartmentService departmentService , ILogger
     private IDepartmentService _departmentService = departmentService;
     private ILogger _logger = logger;
     [HttpGet]
-    public async Task<ApiResponse<List<GetDepartmentDto>>> GetDepartments()
+    public async Task<ApiResponse<List<GetDepartmentDto>>> GetDepartments([FromQuery]DepartmentFilter filter)
     {
         _logger.LogInformation("GetDepartments called");
-        return await _departmentService.GetDepartments();
+        return await _departmentService.GetDepartments(filter);
     }
 
     [HttpGet("{id}")]

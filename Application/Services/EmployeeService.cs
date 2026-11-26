@@ -1,9 +1,11 @@
+
 using Application.Interfaces;
 using Application.Responses;
 using Application.DTOs;
 using Domain.Models;
 using Infrastructure.Interfaces;
 using System.Net;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -20,6 +22,7 @@ public class EmployeeService(
     {
         var error = await ValidateEmployee(employeeDto.Email, employeeDto.HireDate, employeeDto.Salary,
             employeeDto.DepartmentId, employeeDto.PositionId, null);
+
         if (error != null)
             return error;
 
@@ -36,6 +39,7 @@ public class EmployeeService(
         };
 
         var res = await _employeeRepository.AddEmployee(employee);
+
         return res
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Employee added successfully", true)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to add employee", false);
@@ -44,6 +48,7 @@ public class EmployeeService(
     public async Task<ApiResponse<bool>> DeleteEmployee(int id)
     {
         var res = await _employeeRepository.DeleteEmployee(id);
+
         return res
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Employee deleted successfully", true)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to delete employee", false);
@@ -52,6 +57,7 @@ public class EmployeeService(
     public async Task<ApiResponse<GetEmployeeByIdDto>> GetEmployeeById(int id)
     {
         var res = await _employeeRepository.GetEmployeeById(id);
+
         if (res == null)
             return new ApiResponse<GetEmployeeByIdDto>(HttpStatusCode.NotFound, "Employee not found", null!);
 
@@ -73,23 +79,25 @@ public class EmployeeService(
             PositionId = res.PositionId,
             PositionTitle = position?.Title ?? ""
         };
+
         return new ApiResponse<GetEmployeeByIdDto>(HttpStatusCode.OK, "Employee retrieved successfully", employeeDto);
     }
 
-    public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees()
+    public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter)
     {
-        var res = await _employeeRepository.GetEmployees();
-        if (res == null)
-            return new ApiResponse<List<GetEmployeeDto>>(HttpStatusCode.NotFound, "Employees not found", null!);
+        var res = await _employeeRepository.GetEmployees(filter);
 
         var employees = await ToGetEmployeeDtos(res);
-        return new ApiResponse<List<GetEmployeeDto>>(HttpStatusCode.OK, "Employees retrieved successfully", employees);
+
+        return new ApiResponse<List<GetEmployeeDto>>(
+            HttpStatusCode.OK, "Employees retrieved successfully", employees);
     }
 
     public async Task<ApiResponse<bool>> UpdateEmployee(int id, UpdateEmployeeDto employeeDto)
     {
         var error = await ValidateEmployee(employeeDto.Email, employeeDto.HireDate, employeeDto.Salary,
             employeeDto.DepartmentId, employeeDto.PositionId, id);
+
         if (error != null)
             return error;
 
@@ -105,7 +113,9 @@ public class EmployeeService(
             DepartmentId = employeeDto.DepartmentId,
             PositionId = employeeDto.PositionId
         };
+
         var res = await _employeeRepository.UpdateEmployee(employee);
+
         return res
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Employee updated successfully", true)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to update employee", false);
@@ -114,9 +124,12 @@ public class EmployeeService(
     public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployeesByFilter()
     {
         var res = await _employeeRepository.GetEmployeesByFilter();
+
         if (res == null)
-        return new ApiResponse<List<GetEmployeeDto>>(HttpStatusCode.NotFound, "Employees not found", null!);
+            return new ApiResponse<List<GetEmployeeDto>>(HttpStatusCode.NotFound, "Employees not found", null!);
+
         var employees = await ToGetEmployeeDtos(res);
+
         return new ApiResponse<List<GetEmployeeDto>>(HttpStatusCode.OK, "Employees retrieved successfully", employees);
     }
 
@@ -133,21 +146,26 @@ public class EmployeeService(
             DepartmentId = employeeDto.DepartmentId,
             PositionId = employeeDto.PositionId
         };
+
         var res = await _employeeRepository.UpdateEmployee(employee);
+
         return res
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Employee updated successfully", true)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to update employee", false);
     }
 
     // Проверки по порядку: 404 -> 400 -> 409. Возвращает null, если всё в порядке.
-    private async Task<ApiResponse<bool>?> ValidateEmployee(string email, DateTime hireDate, decimal salary,
+    private async Task<ApiResponse<bool>?> ValidateEmployee(
+        string email, DateTime hireDate, decimal salary,
         int departmentId, int positionId, int? excludeId)
     {
         var department = await _departmentRepository.GetDepartmentById(departmentId);
+
         if (department == null)
             return new ApiResponse<bool>(HttpStatusCode.NotFound, "Department not found", false);
 
         var position = await _positionRepository.GetPositionById(positionId);
+
         if (position == null)
             return new ApiResponse<bool>(HttpStatusCode.NotFound, "Position not found", false);
 
@@ -158,9 +176,14 @@ public class EmployeeService(
             return new ApiResponse<bool>(HttpStatusCode.BadRequest,
                 $"Salary must be between {position.MinSalery} and {position.MaxSalery}", false);
 
-        var allEmployees = await _employeeRepository.GetEmployees();
-        if (allEmployees.Any(e => e.Id != excludeId && string.Equals(e.Email, email, StringComparison.OrdinalIgnoreCase)))
+        var allEmployees = await _employeeRepository.GetEmployees(new EmployeeFilter());
+
+        if (allEmployees.Any(e =>
+            e.Id != excludeId &&
+            string.Equals(e.Email, email, StringComparison.OrdinalIgnoreCase)))
+        {
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Employee with this email already exists", false);
+        }
 
         return null;
     }
@@ -168,8 +191,8 @@ public class EmployeeService(
     // Названия отдела и должности берём через уже существующие методы репозиториев
     private async Task<List<GetEmployeeDto>> ToGetEmployeeDtos(List<Employee> employees)
     {
-        var departments = (await _departmentRepository.GetDepartments()).ToDictionary(d => d.Id, d => d.Name);
-        var positions = (await _positionRepository.GetPositions()).ToDictionary(p => p.Id, p => p.Title);
+        var departments = (await _departmentRepository.GetDepartments(new DepartmentFilter())).ToDictionary(d => d.Id, d => d.Name);
+        var positions = (await _positionRepository.GetPositions(new PositionFilter())).ToDictionary(p => p.Id, p => p.Title);
 
         return employees.Select(e => new GetEmployeeDto
         {

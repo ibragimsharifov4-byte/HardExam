@@ -5,6 +5,7 @@ using Domain.Enums;
 using Domain.Models;
 using Infrastructure.Interfaces;
 using System.Net;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -32,13 +33,13 @@ public class LeaveRequestService(ILeaveReguestRepository leaveRequestRepository,
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to add leave request", false);
     }
 
-    public async Task<ApiResponse<List<GetLeaveRequestDto>>> GetLeaveRequests()
+    public async Task<ApiResponse<List<GetLeaveRequestDto>>> GetLeaveRequests(LeaveRequestFilter filter)
     {
-        var res = await _leaveRequestRepository.GetLeaveRequests();
+        var res = await _leaveRequestRepository.GetLeaveRequests(filter);
         if (res == null)
             return new ApiResponse<List<GetLeaveRequestDto>>(HttpStatusCode.NotFound, "Leave requests not found", null!);
 
-        var employeeNames = (await _employeeRepository.GetEmployees()).ToDictionary(e => e.Id, e => $"{e.FirstName} {e.LastName}");
+        var employeeNames = (await _employeeRepository.GetEmployees(new EmployeeFilter())).ToDictionary(e => e.Id, e => $"{e.FirstName} {e.LastName}");
         var leaveRequests = new List<GetLeaveRequestDto>();
         foreach (var leaveRequest in res)
         {

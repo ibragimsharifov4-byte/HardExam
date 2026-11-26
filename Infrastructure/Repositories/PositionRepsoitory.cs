@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Models;
 using Infrastructure.Data;
 using Infrastructure.Interfaces;
@@ -22,8 +23,25 @@ public class PositionRepsoitory(AppDbContext appDbContext) : IPositionRepository
         return position;
     }
 
-    public async Task<List<Position>> GetPositions()
+    public async Task<List<Position>> GetPositions(PositionFilter? filter)
     {
-        return await _context.Positions.ToListAsync();
+        var positions = _context.Positions.AsNoTracking().AsQueryable();
+
+        if(!string.IsNullOrWhiteSpace(filter.Title))
+        {
+            positions = positions.Where(x => x.Title.ToLower().Contains(filter.Title.ToLower()));
+        }
+
+        if(filter.MinSalery.HasValue)
+        {
+            positions = positions.Where(x => x.MinSalery == filter.MinSalery);
+        }
+
+        if(filter.MaxSalery.HasValue)
+        {
+            positions = positions.Where(x => x.MaxSalery == filter.MaxSalery);
+        }
+
+        return await positions.ToListAsync();
     }
 }

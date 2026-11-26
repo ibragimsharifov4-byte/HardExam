@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Application.Interfaces;
 using Application.Responses;
 using Application.DTOs;
+using Domain.Filters;
 namespace WebApi.Controllers;
 
 [ApiController]
@@ -11,10 +12,10 @@ public class LeaveRequestController(ILeaveRequestService leaveRequestService , I
     private ILeaveRequestService _leaveRequestService = leaveRequestService;
     private ILogger _logger = logger;
     [HttpGet]
-    public async Task<ApiResponse<List<GetLeaveRequestDto>>> GetLeaveRequests()
+    public async Task<ApiResponse<List<GetLeaveRequestDto>>> GetLeaveRequests([FromQuery]LeaveRequestFilter filter)
     {
         _logger.LogInformation("GetLeaveRequests called");
-        return await _leaveRequestService.GetLeaveRequests();
+        return await _leaveRequestService.GetLeaveRequests(filter);
     }
 
     [HttpPost]

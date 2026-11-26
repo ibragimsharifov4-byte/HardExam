@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Application.Interfaces;
 using Application.Responses;
 using Application.DTOs;
+using Domain.Filters;
 namespace WebApi.Controllers;
 
 [ApiController]
@@ -12,10 +13,10 @@ public class PositionController(IPositionService positionService , ILogger<Posit
     private ILogger _logger = logger;
     
     [HttpGet]
-    public async Task<ApiResponse<List<GetPositionDto>>> GetPositions()
+    public async Task<ApiResponse<List<GetPositionDto>>> GetPositions([FromQuery]PositionFilter filter)
     {
         _logger.LogInformation("GetPositions called");
-        return await _positionService.GetPositions();
+        return await _positionService.GetPositions(filter);
     }
 
     [HttpGet("{id}")]

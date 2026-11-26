@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Application.Interfaces;
 using Application.Responses;
 using Application.DTOs;
+using Domain.Filters;
 namespace WebApi.Controllers;
 
 [ApiController]
@@ -19,10 +20,10 @@ public class EmployeeController(IEmployeeService employeeService , ILogger<Emplo
     }
 
     [HttpGet]
-    public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees()
+    public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter)
     {
         _logger.LogInformation("GetEmployees called");
-        return await _employeeService.GetEmployees();
+        return await _employeeService.GetEmployees(filter);
     }
 
     [HttpGet("{id}")]
