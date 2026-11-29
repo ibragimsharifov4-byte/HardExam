@@ -15,7 +15,7 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
 
     public async Task<ApiResponse<bool>> AddDepartment(CreateDepartmentDto departmentDto)
     {
-        if ((await _departmentRepository.GetDepartments(new DepartmentFilter())).Any(d => string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
+        if ((await _departmentRepository.GetDepartments(new DepartmentFilter { PageSize = int.MaxValue })).Items.Any(d => string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Department with this name already exists", false);
 
         var department = new Department
@@ -55,14 +55,15 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
         return new ApiResponse<GetDepartmentByIdDto>(HttpStatusCode.OK, "Department retrieved successfully", departmentDto);
     }
 
-    public async Task<ApiResponse<List<GetDepartmentDto>>> GetDepartments(DepartmentFilter filter)
+    public async Task<PageResponse<List<GetDepartmentDto>>> GetDepartments(DepartmentFilter filter)
     {
-        var res = await _departmentRepository.GetDepartments(filter);
-        if (res == null)
-            return new ApiResponse<List<GetDepartmentDto>>(HttpStatusCode.NotFound, "Departments not found", null!);
+        filter.PageNumber = filter.PageNumber < 1 ? 1 : filter.PageNumber;
+        filter.PageSize = filter.PageSize < 1 ? 10 : filter.PageSize;
+        filter.PageSize = filter.PageSize > 100 ? 100 : filter.PageSize;
 
+        var (items, totalRecords) = await _departmentRepository.GetDepartments(filter);
         var departments = new List<GetDepartmentDto>();
-        foreach (var department in res)
+        foreach (var department in items)
         {
             departments.Add(new GetDepartmentDto
             {
@@ -72,12 +73,21 @@ public class DepartmentService(IDepartmentRepository departmentRepository, IEmpl
                 CreatedAt = department.CreatedAt
             });
         }
-        return new ApiResponse<List<GetDepartmentDto>>(HttpStatusCode.OK, "Departments retrieved successfully", departments);
+        return new PageResponse<List<GetDepartmentDto>>
+        {
+            StatusCode = HttpStatusCode.OK,
+            Message = "Departments retrieved successfully",
+            Data = departments,
+            PageNumber = filter.PageNumber,
+            PageSize = filter.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = (int)Math.Ceiling((double)totalRecords / filter.PageSize)
+        };
     }
 
     public async Task<ApiResponse<bool>> UpdateDepartment(int id, UpdateDepartmentDto departmentDto)
     {
-        if ((await _departmentRepository.GetDepartments(new DepartmentFilter())).Any(d => d.Id != id && string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
+        if ((await _departmentRepository.GetDepartments(new DepartmentFilter { PageSize = int.MaxValue })).Items.Any(d => d.Id != id && string.Equals(d.Name, departmentDto.Name, StringComparison.OrdinalIgnoreCase)))
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Department with this name already exists", false);
 
         var department = new Department

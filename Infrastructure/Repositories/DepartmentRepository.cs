@@ -34,8 +34,9 @@ public class DepartmentRepository(AppDbContext appDbContext) : IDepartmentReposi
         return department;
     }
 
-    public async Task<List<Department>> GetDepartments(DepartmentFilter? filter)
+    public async Task<(List<Department> Items, int TotalRecords)> GetDepartments(DepartmentFilter? filter)
     {
+        filter ??= new DepartmentFilter();
         var departments = _context.Departments.AsNoTracking().AsQueryable();
 
         if(!string.IsNullOrWhiteSpace(filter.Name))
@@ -52,7 +53,13 @@ public class DepartmentRepository(AppDbContext appDbContext) : IDepartmentReposi
         {
             departments = departments.Where(x => x.CreatedAt == filter.CreatedAt);
         }
-        return await departments.ToListAsync();
+        var totalRecords = await departments.CountAsync();
+        var items = await departments
+            .OrderBy(x => x.Id)
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .ToListAsync();
+        return (items, totalRecords);
     }
 
     public async Task<bool> UpdateDepartment(Department department)

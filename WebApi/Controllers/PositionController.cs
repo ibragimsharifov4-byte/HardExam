@@ -13,7 +13,7 @@ public class PositionController(IPositionService positionService , ILogger<Posit
     private ILogger _logger = logger;
     
     [HttpGet]
-    public async Task<ApiResponse<List<GetPositionDto>>> GetPositions([FromQuery]PositionFilter filter)
+    public async Task<PageResponse<List<GetPositionDto>>> GetPositions([FromQuery]PositionFilter filter)
     {
         _logger.LogInformation("GetPositions called");
         return await _positionService.GetPositions(filter);

@@ -83,14 +83,25 @@ public class EmployeeService(
         return new ApiResponse<GetEmployeeByIdDto>(HttpStatusCode.OK, "Employee retrieved successfully", employeeDto);
     }
 
-    public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter)
+    public async Task<PageResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter)
     {
-        var res = await _employeeRepository.GetEmployees(filter);
+        filter.PageNumber = filter.PageNumber < 1 ? 1 : filter.PageNumber;
+        filter.PageSize = filter.PageSize < 1 ? 10 : filter.PageSize;
+        filter.PageSize = filter.PageSize > 100 ? 100 : filter.PageSize;
 
-        var employees = await ToGetEmployeeDtos(res);
+        var (items, totalRecords) = await _employeeRepository.GetEmployees(filter);
+        var employees = await ToGetEmployeeDtos(items);
 
-        return new ApiResponse<List<GetEmployeeDto>>(
-            HttpStatusCode.OK, "Employees retrieved successfully", employees);
+        return new PageResponse<List<GetEmployeeDto>>
+        {
+            StatusCode = HttpStatusCode.OK,
+            Message = "Employees retrieved successfully",
+            Data = employees,
+            PageNumber = filter.PageNumber,
+            PageSize = filter.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = (int)Math.Ceiling((double)totalRecords / filter.PageSize)
+        };
     }
 
     public async Task<ApiResponse<bool>> UpdateEmployee(int id, UpdateEmployeeDto employeeDto)
@@ -154,7 +165,6 @@ public class EmployeeService(
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to update employee", false);
     }
 
-    // Проверки по порядку: 404 -> 400 -> 409. Возвращает null, если всё в порядке.
     private async Task<ApiResponse<bool>?> ValidateEmployee(
         string email, DateTime hireDate, decimal salary,
         int departmentId, int positionId, int? excludeId)
@@ -176,7 +186,11 @@ public class EmployeeService(
             return new ApiResponse<bool>(HttpStatusCode.BadRequest,
                 $"Salary must be between {position.MinSalery} and {position.MaxSalery}", false);
 
-        var allEmployees = await _employeeRepository.GetEmployees(new EmployeeFilter());
+        var (allEmployees, _) = await _employeeRepository.GetEmployees(new EmployeeFilter
+        {
+            PageNumber = 1,
+            PageSize = int.MaxValue
+        });
 
         if (allEmployees.Any(e =>
             e.Id != excludeId &&
@@ -191,8 +205,8 @@ public class EmployeeService(
     // Названия отдела и должности берём через уже существующие методы репозиториев
     private async Task<List<GetEmployeeDto>> ToGetEmployeeDtos(List<Employee> employees)
     {
-        var departments = (await _departmentRepository.GetDepartments(new DepartmentFilter())).ToDictionary(d => d.Id, d => d.Name);
-        var positions = (await _positionRepository.GetPositions(new PositionFilter())).ToDictionary(p => p.Id, p => p.Title);
+        var departments = (await _departmentRepository.GetDepartments(new DepartmentFilter { PageSize = int.MaxValue })).Items.ToDictionary(d => d.Id, d => d.Name);
+        var positions = (await _positionRepository.GetPositions(new PositionFilter { PageSize = int.MaxValue })).Items.ToDictionary(p => p.Id, p => p.Title);
 
         return employees.Select(e => new GetEmployeeDto
         {

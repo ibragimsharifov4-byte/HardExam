@@ -17,7 +17,7 @@ public class PositionService(IPositionRepository positionRepository) : IPosition
         if (positionDto.MaxSalary < positionDto.MinSalary)
             return new ApiResponse<bool>(HttpStatusCode.BadRequest, "MaxSalary cannot be less than MinSalary", false);
 
-        if ((await _positionRepository.GetPositions(new PositionFilter())).Any(p => string.Equals(p.Title, positionDto.Title, StringComparison.OrdinalIgnoreCase)))
+        if ((await _positionRepository.GetPositions(new PositionFilter { PageSize = int.MaxValue })).Items.Any(p => string.Equals(p.Title, positionDto.Title, StringComparison.OrdinalIgnoreCase)))
             return new ApiResponse<bool>(HttpStatusCode.Conflict, "Position with this title already exists", false);
 
         var position = new Position
@@ -49,14 +49,15 @@ public class PositionService(IPositionRepository positionRepository) : IPosition
         return new ApiResponse<GetPositionByIdDto>(HttpStatusCode.OK, "Position retrieved successfully", positionDto);
     }
 
-    public async Task<ApiResponse<List<GetPositionDto>>> GetPositions(PositionFilter filter)
+    public async Task<PageResponse<List<GetPositionDto>>> GetPositions(PositionFilter filter)
     {
-        var res = await _positionRepository.GetPositions(filter);
-        if (res == null)
-            return new ApiResponse<List<GetPositionDto>>(HttpStatusCode.NotFound, "Positions not found", null!);
+        filter.PageNumber = filter.PageNumber < 1 ? 1 : filter.PageNumber;
+        filter.PageSize = filter.PageSize < 1 ? 10 : filter.PageSize;
+        filter.PageSize = filter.PageSize > 100 ? 100 : filter.PageSize;
 
+        var (items, totalRecords) = await _positionRepository.GetPositions(filter);
         var positions = new List<GetPositionDto>();
-        foreach (var position in res)
+        foreach (var position in items)
         {
             positions.Add(new GetPositionDto
             {
@@ -66,6 +67,15 @@ public class PositionService(IPositionRepository positionRepository) : IPosition
                 MaxSalary = position.MaxSalery
             });
         }
-        return new ApiResponse<List<GetPositionDto>>(HttpStatusCode.OK, "Positions retrieved successfully", positions);
+        return new PageResponse<List<GetPositionDto>>
+        {
+            StatusCode = HttpStatusCode.OK,
+            Message = "Positions retrieved successfully",
+            Data = positions,
+            PageNumber = filter.PageNumber,
+            PageSize = filter.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = (int)Math.Ceiling((double)totalRecords / filter.PageSize)
+        };
     }
 }

@@ -33,15 +33,22 @@ public class LeaveRequestService(ILeaveReguestRepository leaveRequestRepository,
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Failed to add leave request", false);
     }
 
-    public async Task<ApiResponse<List<GetLeaveRequestDto>>> GetLeaveRequests(LeaveRequestFilter filter)
+    public async Task<PageResponse<List<GetLeaveRequestDto>>> GetLeaveRequests(LeaveRequestFilter filter)
     {
-        var res = await _leaveRequestRepository.GetLeaveRequests(filter);
-        if (res == null)
-            return new ApiResponse<List<GetLeaveRequestDto>>(HttpStatusCode.NotFound, "Leave requests not found", null!);
+        filter.PageNumber = filter.PageNumber < 1 ? 1 : filter.PageNumber;
+        filter.PageSize = filter.PageSize < 1 ? 10 : filter.PageSize;
+        filter.PageSize = filter.PageSize > 100 ? 100 : filter.PageSize;
 
-        var employeeNames = (await _employeeRepository.GetEmployees(new EmployeeFilter())).ToDictionary(e => e.Id, e => $"{e.FirstName} {e.LastName}");
+        var (items, totalRecords) = await _leaveRequestRepository.GetLeaveRequests(filter);
+
+        var (employees, _) = await _employeeRepository.GetEmployees(new EmployeeFilter
+        {
+            PageNumber = 1,
+            PageSize = int.MaxValue
+        });
+        var employeeNames = employees.ToDictionary(e => e.Id, e => $"{e.FirstName} {e.LastName}");
         var leaveRequests = new List<GetLeaveRequestDto>();
-        foreach (var leaveRequest in res)
+        foreach (var leaveRequest in items)
         {
             leaveRequests.Add(new GetLeaveRequestDto
             {
@@ -56,7 +63,16 @@ public class LeaveRequestService(ILeaveReguestRepository leaveRequestRepository,
                 CreatedAt = leaveRequest.CreatedAt
             });
         }
-        return new ApiResponse<List<GetLeaveRequestDto>>(HttpStatusCode.OK, "Leave requests retrieved successfully", leaveRequests);
+        return new PageResponse<List<GetLeaveRequestDto>>
+        {
+            StatusCode = HttpStatusCode.OK,
+            Message = "Leave requests retrieved successfully",
+            Data = leaveRequests,
+            PageNumber = filter.PageNumber,
+            PageSize = filter.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = (int)Math.Ceiling((double)totalRecords / filter.PageSize)
+        };
     }
 
     public async Task<ApiResponse<bool>> ApproveLeaveRequest(int id)

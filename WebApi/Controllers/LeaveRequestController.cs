@@ -12,7 +12,7 @@ public class LeaveRequestController(ILeaveRequestService leaveRequestService , I
     private ILeaveRequestService _leaveRequestService = leaveRequestService;
     private ILogger _logger = logger;
     [HttpGet]
-    public async Task<ApiResponse<List<GetLeaveRequestDto>>> GetLeaveRequests([FromQuery]LeaveRequestFilter filter)
+    public async Task<PageResponse<List<GetLeaveRequestDto>>> GetLeaveRequests([FromQuery]LeaveRequestFilter filter)
     {
         _logger.LogInformation("GetLeaveRequests called");
         return await _leaveRequestService.GetLeaveRequests(filter);

@@ -17,8 +17,9 @@ public class LeaveRequestRepository(AppDbContext appDbContext) : ILeaveReguestRe
         return res > 0;
     }
 
-    public async Task<List<LeaveRequest>> GetLeaveRequests(LeaveRequestFilter filter)
+    public async Task<(List<LeaveRequest> Items, int TotalRecords)> GetLeaveRequests(LeaveRequestFilter? filter)
     {
+        filter ??= new LeaveRequestFilter();
         var requests = _context.LeaveRequests
             .AsNoTracking()
             .AsQueryable();
@@ -61,7 +62,13 @@ public class LeaveRequestRepository(AppDbContext appDbContext) : ILeaveReguestRe
                 x.CreatedAt.Date == filter.CreatedAt.Value.Date);
         }
 
-        return await requests.ToListAsync();
+        var totalRecords = await requests.CountAsync();
+        var items = await requests
+            .OrderBy(x => x.Id)
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .ToListAsync();
+        return (items, totalRecords);
     }
 
     public async Task<bool> ChangeStatus(int id, LeaveRequest leaveRequest)

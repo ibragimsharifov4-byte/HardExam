@@ -5,7 +5,7 @@ namespace Infrastructure.Interfaces;
 
 public interface IPositionRepository
 {
-    Task<List<Position>> GetPositions(PositionFilter filter);
+    Task<(List<Position> Items, int TotalRecords)> GetPositions(PositionFilter filter);
     Task<Position?> GetPositionById(int id);
     Task<bool> AddPosition(Position position);
 }

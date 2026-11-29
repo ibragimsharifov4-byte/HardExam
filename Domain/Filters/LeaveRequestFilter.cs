@@ -11,4 +11,6 @@ public class LeaveRequestFilter
     public LeaveStatus? Status { get; set; }
     public string? Reason { get; set; }
     public DateTime? CreatedAt { get; set; }
+    public int PageNumber { get; set; } = 1;
+    public int PageSize { get; set; } = 10;
 }

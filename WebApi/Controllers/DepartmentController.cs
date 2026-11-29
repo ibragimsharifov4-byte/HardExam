@@ -12,7 +12,7 @@ public class DepartmentController(IDepartmentService departmentService , ILogger
     private IDepartmentService _departmentService = departmentService;
     private ILogger _logger = logger;
     [HttpGet]
-    public async Task<ApiResponse<List<GetDepartmentDto>>> GetDepartments([FromQuery]DepartmentFilter filter)
+    public async Task<PageResponse<List<GetDepartmentDto>>> GetDepartments([FromQuery]DepartmentFilter filter)
     {
         _logger.LogInformation("GetDepartments called");
         return await _departmentService.GetDepartments(filter);

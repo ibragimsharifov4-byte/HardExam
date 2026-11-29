@@ -5,7 +5,7 @@ namespace Infrastructure.Interfaces;
 
 public interface IEmployeeRepository
 {
-    Task<List<Employee>> GetEmployees(EmployeeFilter? filter);
+    Task<(List<Employee> Items, int TotalRecords)> GetEmployees(EmployeeFilter? filter);
     Task<Employee?> GetEmployeeById(int id);
     Task<bool> AddEmployee(Employee employee);
     Task<bool> UpdateEmployee(Employee employee);

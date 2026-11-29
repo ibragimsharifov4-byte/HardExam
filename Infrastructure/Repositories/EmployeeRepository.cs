@@ -34,40 +34,51 @@ public class EmployeeRepository(AppDbContext appDbContext) : IEmployeeRepository
         return employee;
     }
 
-    public async Task<List<Employee>> GetEmployees(EmployeeFilter? filter)
+    public async Task<(List<Employee> Items, int TotalRecords)> GetEmployees(EmployeeFilter? filter)
     {
+        filter ??= new EmployeeFilter();
+
         var employees = _context.Employees.AsNoTracking().AsQueryable();
 
-        if(!string.IsNullOrWhiteSpace(filter.FirstName))
+        if (!string.IsNullOrWhiteSpace(filter.FirstName))
         {
             employees = employees.Where(x => x.FirstName.ToLower().Contains(filter.FirstName.ToLower()));
         }
 
-        if(!string.IsNullOrWhiteSpace(filter.LastName))
+        if (!string.IsNullOrWhiteSpace(filter.LastName))
         {
             employees = employees.Where(x => x.LastName.ToLower().Contains(filter.LastName.ToLower()));
         }
 
         if (filter.Salary.HasValue)
         {
-            employees = employees.Where(x => x.Salary == filter.Salary);
+            employees = employees.Where(x => x.Salary == filter.Salary.Value);
         }
 
-        if(filter.PositionId.HasValue)
+        if (filter.PositionId.HasValue)
         {
-            employees = employees.Where(x => x.PositionId == filter.PositionId);
+            employees = employees.Where(x => x.PositionId == filter.PositionId.Value);
         }
 
-        if(filter.DepartmentId.HasValue)
+        if (filter.DepartmentId.HasValue)
         {
-            employees = employees.Where(x => x.DepartmentId == filter.DepartmentId);
+            employees = employees.Where(x => x.DepartmentId == filter.DepartmentId.Value);
         }
 
-        if(filter.IsActive.HasValue)
+        if (filter.IsActive.HasValue)
         {
-            employees = employees.Where(x => x.IsActive == filter.IsActive);
+            employees = employees.Where(x => x.IsActive == filter.IsActive.Value);
         }
-        return await employees.ToListAsync();
+
+        var totalRecords = await employees.CountAsync();
+
+        var items = await employees
+            .OrderBy(x => x.Id)
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .ToListAsync();
+
+        return (items, totalRecords);
     }
 
     public async Task<bool> UpdateEmployee(Employee employee)

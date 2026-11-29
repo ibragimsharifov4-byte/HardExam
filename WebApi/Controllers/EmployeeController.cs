@@ -20,7 +20,7 @@ public class EmployeeController(IEmployeeService employeeService , ILogger<Emplo
     }
 
     [HttpGet]
-    public async Task<ApiResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter)
+    public async Task<PageResponse<List<GetEmployeeDto>>> GetEmployees(EmployeeFilter filter)
     {
         _logger.LogInformation("GetEmployees called");
         return await _employeeService.GetEmployees(filter);

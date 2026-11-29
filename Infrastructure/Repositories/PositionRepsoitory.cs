@@ -23,8 +23,9 @@ public class PositionRepsoitory(AppDbContext appDbContext) : IPositionRepository
         return position;
     }
 
-    public async Task<List<Position>> GetPositions(PositionFilter? filter)
+    public async Task<(List<Position> Items, int TotalRecords)> GetPositions(PositionFilter? filter)
     {
+        filter ??= new PositionFilter();
         var positions = _context.Positions.AsNoTracking().AsQueryable();
 
         if(!string.IsNullOrWhiteSpace(filter.Title))
@@ -42,6 +43,12 @@ public class PositionRepsoitory(AppDbContext appDbContext) : IPositionRepository
             positions = positions.Where(x => x.MaxSalery == filter.MaxSalery);
         }
 
-        return await positions.ToListAsync();
+        var totalRecords = await positions.CountAsync();
+        var items = await positions
+            .OrderBy(x => x.Id)
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .ToListAsync();
+        return (items, totalRecords);
     }
 }
