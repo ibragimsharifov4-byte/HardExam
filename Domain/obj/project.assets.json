@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj",
+      "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj",
       "projectName": "Domain",
-      "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj",
+      "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj",
       "packagesPath": "C:\\Users\\mardin it\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\obj\\",
+      "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\mardin it\\AppData\\Roaming\\NuGet\\NuGet.Config"

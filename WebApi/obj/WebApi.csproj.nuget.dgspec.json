@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\WebApi\\WebApi.csproj": {}
+    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\WebApi\\WebApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Application\\Application.csproj": {
+    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Application\\Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Application\\Application.csproj",
+        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Application\\Application.csproj",
         "projectName": "Application",
-        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Application\\Application.csproj",
+        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Application\\Application.csproj",
         "packagesPath": "C:\\Users\\mardin it\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Application\\obj\\",
+        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\mardin it\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,11 +27,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj"
+              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj"
               },
-              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -52,20 +52,6 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "dependencies": {
-            "Microsoft.Extensions.Configuration.Abstractions": {
-              "target": "Package",
-              "version": "[11.0.0, )"
-            },
-            "Microsoft.Extensions.Identity.Core": {
-              "target": "Package",
-              "version": "[11.0.0, )"
-            },
-            "System.IdentityModel.Tokens.Jwt": {
-              "target": "Package",
-              "version": "[8.23.0, )"
-            }
-          },
           "imports": [
             "net461",
             "net462",
@@ -360,14 +346,14 @@
         }
       }
     },
-    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj": {
+    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\mardin it\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\mardin it\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -695,14 +681,14 @@
         }
       }
     },
-    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\mardin it\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\mardin it\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -718,8 +704,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj"
+              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj"
               }
             }
           }
@@ -744,6 +730,10 @@
             "Dapper": {
               "target": "Package",
               "version": "[2.1.89, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.0, )"
             },
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
@@ -1044,14 +1034,14 @@
         }
       }
     },
-    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\WebApi\\WebApi.csproj": {
+    "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\WebApi\\WebApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\WebApi\\WebApi.csproj",
+        "projectUniqueName": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\WebApi\\WebApi.csproj",
         "projectName": "WebApi",
-        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\WebApi\\WebApi.csproj",
+        "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\WebApi\\WebApi.csproj",
         "packagesPath": "C:\\Users\\mardin it\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\WebApi\\obj\\",
+        "outputPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\WebApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\mardin it\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1067,14 +1057,14 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Application\\Application.csproj": {
-                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Application\\Application.csproj"
+              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Application\\Application.csproj": {
+                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Application\\Application.csproj"
               },
-              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Domain\\Domain.csproj"
+              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Domain\\Domain.csproj"
               },
-              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\mardin it\\OneDrive\\Desktop\\.net projects\\week4\\HardExam_without_users_and_tokens\\HardExam\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -1096,10 +1086,6 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
-            "Microsoft.AspNetCore.Authentication.JwtBearer": {
-              "target": "Package",
-              "version": "[10.0.0, )"
-            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
